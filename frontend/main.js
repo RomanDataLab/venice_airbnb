@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { cartoBasemapsConfig } from './config.js';
 
 // Fix for default marker icon in Vite
 delete L.Icon.Default.prototype._getIconUrl;
@@ -20,10 +21,10 @@ function initMap() {
   
   map = L.map('map').setView([45.4408, 12.3155], 13);
 
-  // Use OpenStreetMap dark tiles (CartoDB Dark Matter) for both local and production
-  // This is free and doesn't require an API key
-  console.log('Using OpenStreetMap dark tiles (CartoDB Dark Matter)');
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  // CARTO raster basemaps: without ?key= the CDN still answers HTTP 200 but serves an
+  // "API KEY REQUIRED" placeholder image, so the basemap silently disappears.
+  console.log('Using CARTO Dark Matter tiles');
+  L.tileLayer(`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${cartoBasemapsConfig.apiKey}`, {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     subdomains: 'abcd',
     maxZoom: 20
