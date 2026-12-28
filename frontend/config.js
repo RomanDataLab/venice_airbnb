@@ -6,7 +6,9 @@ export const stadiaMapsConfig = {
 };
 
 // CARTO Basemaps configuration
+// Key must be set as VITE_CARTO_MAPS_API_KEY (Vercel env var, or frontend/.env.local for dev).
+// Without it CARTO serves an "API KEY REQUIRED" placeholder tile, still with HTTP 200.
 export const cartoBasemapsConfig = {
-  apiKey: import.meta.env.VITE_CARTO_MAPS_API_KEY || 'cb1_3n3g_1_7e65dbf86a711155a8049b57'
+  apiKey: import.meta.env.VITE_CARTO_MAPS_API_KEY || ''
 };
 
